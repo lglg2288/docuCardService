@@ -1,0 +1,358 @@
+﻿using docuServiceCards.Models;
+using Xceed.Document.NET;
+using Xceed.Words.NET;
+using Microsoft.AspNetCore.Mvc;
+
+namespace docuServiceCards.Services
+{
+    public class DocuGenerator
+    {
+        public async Task<byte[]> GenerateF1(DocuData docuData)
+        {
+            using var Tdoc = await Task.Run(() => DocX.Load(@"Templates/F1.docx"));
+
+            for (var i = 0; i < 4 && i < docuData.Year.Length; i++)
+                Tdoc.ReplaceText($"{{y{i}}}", docuData.Year[i].ToString());
+
+            for (var i = 0; i < 17 && i < docuData.CriminalCaseNumber.Length; i++)
+                Tdoc.ReplaceText($"{{ccn{i}}}", docuData.CriminalCaseNumber[i].ToString());
+
+            string mrn = docuData.MessageRegistrationNumber.Length > 5 ?
+                docuData.MessageRegistrationNumber.Substring(0, 5) :
+                addSpaces(docuData.MessageRegistrationNumber, 5 - docuData.MessageRegistrationNumber.Length, insrtBefore: true);
+
+            for (var i = 0; i < 5 && i < mrn.Length; i++)
+                Tdoc.ReplaceText($"{{mrn{i}}}", mrn[4 - i].ToString());
+
+
+
+
+            for (var i = 0; i < 4; i++)
+                Tdoc.ReplaceText($"{{ymrd{i}}}", docuData.MessageRegistrationDate.Year.ToString()[i].ToString());
+
+            string mmrd = docuData.MessageRegistrationDate.Month.ToString();
+            mmrd = mmrd.Length < 2 ? "0" + mmrd : mmrd;
+
+            for (var i = 0; i < 2; i++)
+                Tdoc.ReplaceText($"{{mmrd{i}}}", mmrd[i].ToString());
+
+            string dmrd = docuData.MessageRegistrationDate.Day.ToString();
+            dmrd = dmrd.Length < 2 ? "0" + dmrd : dmrd;
+
+            for (var i = 0; i < 2; i++)
+                Tdoc.ReplaceText($"{{dmrd{i}}}", dmrd[i].ToString());
+
+
+
+
+            string art = docuData.Article.Length > 3 ?
+                docuData.Article.Substring(0, 3) :
+                addSpaces(docuData.Article, 3 - docuData.Article.Length, insrtBefore: true);
+            for (var i = 0; i < 3; i++)
+                Tdoc.ReplaceText($"{{art{i}}}", art[i].ToString());
+
+
+            string prt = docuData.Part.Length > 3 ?
+                docuData.Part.Substring(0, 3) :
+                addSpaces(docuData.Part, 3 - docuData.Part.Length, insrtBefore: true);
+            for (var i = 0; i < 3; i++)
+                Tdoc.ReplaceText($"{{prt{i}}}", prt[i].ToString());
+
+
+            string point = docuData.Point.Length > 10 ?
+                docuData.Point.Substring(0, 10) :
+                addSpaces(docuData.Point, 10 - docuData.Point.Length, insrtBefore: true);
+            for (var i = 0; i < 10; i++)
+                Tdoc.ReplaceText($"{{point{i}}}", point[i].ToString());
+
+
+            Tdoc.ReplaceText("{category}", docuData.Category.ToString());
+            Tdoc.ReplaceText("{dmg}", docuData.DamageTotal.ToString());
+
+
+            string dir = docuData.Direction.Length > 2 ?
+             docuData.Direction.Substring(0, 2) :
+             addSpaces(docuData.Direction, 2 - docuData.Direction.Length, insrtBefore: true);
+            for (var i = 0; i < 2; i++)
+                Tdoc.ReplaceText($"{{dir{i}}}", dir[i].ToString());
+
+            var memoryStream = new MemoryStream();
+            await Task.Run(() => Tdoc.SaveAs(memoryStream));
+            memoryStream.Position = 0;
+
+            return memoryStream.ToArray();
+        }
+
+        public async Task<byte[]> GenerateF2(DocuData docuData)
+        {
+            using var Tdoc = await Task.Run(() => DocX.Load(@"Templates/F2.docx"));
+
+            for (var i = 0; i < 4; i++)
+                Tdoc.ReplaceText($"{{y{i}}}", docuData.Year[i].ToString());
+
+            for (var i = 0; i < 17 && i < docuData.CriminalCaseNumber.Length; i++)
+                Tdoc.ReplaceText($"{{ccn{i}}}", docuData.CriminalCaseNumber[i].ToString());
+
+            //fill date init fields
+            {
+                for (var i = 0; i < 4; i++)
+                    Tdoc.ReplaceText($"{{diy{i}}}", docuData.DateInit.Value.Year.ToString()[i].ToString());
+
+                string dim = docuData.DateInit.Value.Month.ToString();
+                dim = dim.Length < 2 ? "0" + dim : dim;
+
+                for (var i = 0; i < 2; i++)
+                    Tdoc.ReplaceText($"{{dim{i}}}", dim[i].ToString());
+
+                string did = docuData.DateInit.Value.Day.ToString();
+                did = did.Length < 2 ? "0" + did : did;
+
+                for (var i = 0; i < 2; i++)
+                    Tdoc.ReplaceText($"{{did{i}}}", did[i].ToString());
+            }
+            //fill date crime fields
+            {
+                for (var i = 0; i < 4; i++)
+                    Tdoc.ReplaceText($"{{dcy{i}}}", docuData.DateCrime.Value.Year.ToString()[i].ToString());
+
+                string dcm = docuData.DateCrime.Value.Month.ToString();
+                dcm = dcm.Length < 2 ? "0" + dcm : dcm;
+
+                for (var i = 0; i < 2; i++)
+                    Tdoc.ReplaceText($"{{dcm{i}}}", dcm[i].ToString());
+
+                string dcd = docuData.DateCrime.Value.Day.ToString();
+                dcd = dcd.Length < 2 ? "0" + dcd : dcd;
+
+                for (var i = 0; i < 2; i++)
+                    Tdoc.ReplaceText($"{{dcd{i}}}", dcd[i].ToString());
+            }
+
+
+            string art = docuData.Article.Length > 3 ?
+                         docuData.Article.Substring(0, 3) :
+                         addSpaces(docuData.Article, 3 - docuData.Article.Length, insrtBefore: true);
+            for (var i = 0; i < 3; i++)
+                Tdoc.ReplaceText($"{{art{i}}}", art[i].ToString());
+
+
+            string prt = docuData.Part.Length > 3 ?
+                         docuData.Part.Substring(0, 3) :
+                         addSpaces(docuData.Part, 3 - docuData.Part.Length, insrtBefore: true);
+            for (var i = 0; i < 3; i++)
+                Tdoc.ReplaceText($"{{prt{i}}}", prt[i].ToString());
+
+
+            string point = docuData.Point.Length > 10 ?
+                           docuData.Point.Substring(0, 10) :
+                           addSpaces(docuData.Point, 10 - docuData.Point.Length, insrtBefore: true);
+            for (var i = 0; i < 10; i++)
+                Tdoc.ReplaceText($"{{point{i}}}", point[i].ToString());
+
+
+            Tdoc.ReplaceText("{category}", docuData.Category.ToString());
+
+
+            string dir = docuData.Direction.Length > 2 ?
+                         docuData.Direction.Substring(0, 2) :
+                         addSpaces(docuData.Direction, 2 - docuData.Direction.Length, insrtBefore: true);
+            for (var i = 0; i < 2; i++)
+                Tdoc.ReplaceText($"{{dir{i}}}", dir[i].ToString());
+
+
+            var memoryStream = new MemoryStream();
+            await Task.Run(() => Tdoc.SaveAs(memoryStream));
+            memoryStream.Position = 0;
+
+            return memoryStream.ToArray();
+        }
+
+        public async Task<byte[]> GenerateF3(DocuData docuData)
+        {
+            using var Tdoc = await Task.Run(() => DocX.Load(@"Templates/F3.docx"));
+
+            for (var i = 0; i < 4 && i < docuData.Year.Length; i++)
+                Tdoc.ReplaceText($"{{y{i}}}", docuData.Year[i].ToString());
+
+            for (var i = 0; i < 17 && i < docuData.CriminalCaseNumber.Length; i++)
+                Tdoc.ReplaceText($"{{ccn{i}}}", docuData.CriminalCaseNumber[i].ToString());
+
+            //fill date init fields
+            {
+                for (var i = 0; i < 4; i++)
+                    Tdoc.ReplaceText($"{{diy{i}}}", docuData.DateInit.Value.Year.ToString()[i].ToString());
+
+                string dim = docuData.DateInit.Value.Month.ToString();
+                dim = dim.Length < 2 ? "0" + dim : dim;
+
+                for (var i = 0; i < 2; i++)
+                    Tdoc.ReplaceText($"{{dim{i}}}", dim[i].ToString());
+
+                string did = docuData.DateInit.Value.Day.ToString();
+                did = did.Length < 2 ? "0" + did : did;
+
+                for (var i = 0; i < 2; i++)
+                    Tdoc.ReplaceText($"{{did{i}}}", did[i].ToString());
+            }
+
+
+            var memoryStream = new MemoryStream();
+            await Task.Run(() => Tdoc.SaveAs(memoryStream));
+            memoryStream.Position = 0;
+
+            return memoryStream.ToArray();
+        }
+
+        public async Task<byte[]> GenerateF4(DocuData docuData)
+        {
+            using var Tdoc = await Task.Run(() => DocX.Load(@"Templates/F4.docx"));
+
+            for (var i = 0; i < 4 && i < docuData.Year.Length; i++)
+                Tdoc.ReplaceText($"{{y{i}}}", docuData.Year[i].ToString());
+
+            for (var i = 0; i < 17 && i < docuData.CriminalCaseNumber.Length; i++)
+                Tdoc.ReplaceText($"{{ccn{i}}}", docuData.CriminalCaseNumber[i].ToString());
+
+            //fill date crime fields
+            {
+                for (var i = 0; i < 4; i++)
+                    Tdoc.ReplaceText($"{{dcy{i}}}", docuData.DateCrime.Value.Year.ToString()[i].ToString());
+
+                string dcm = docuData.DateCrime.Value.Month.ToString();
+                dcm = dcm.Length < 2 ? "0" + dcm : dcm;
+
+                for (var i = 0; i < 2; i++)
+                    Tdoc.ReplaceText($"{{dcm{i}}}", dcm[i].ToString());
+
+                string dcd = docuData.DateCrime.Value.Day.ToString();
+                dcd = dcd.Length < 2 ? "0" + dcd : dcd;
+
+                for (var i = 0; i < 2; i++)
+                    Tdoc.ReplaceText($"{{dcd{i}}}", dcd[i].ToString());
+            }
+
+
+            string art = docuData.Article.Length > 3 ?
+                         docuData.Article.Substring(0, 3) :
+                         addSpaces(docuData.Article, 3 - docuData.Article.Length, insrtBefore: true);
+            for (var i = 0; i < 3; i++)
+                Tdoc.ReplaceText($"{{art{i}}}", art[i].ToString());
+
+
+            string prt = docuData.Part.Length > 3 ?
+                         docuData.Part.Substring(0, 3) :
+                         addSpaces(docuData.Part, 3 - docuData.Part.Length, insrtBefore: true);
+            for (var i = 0; i < 3; i++)
+                Tdoc.ReplaceText($"{{prt{i}}}", prt[i].ToString());
+
+
+            string point = docuData.Point.Length > 10 ?
+                           docuData.Point.Substring(0, 10) :
+                           addSpaces(docuData.Point, 10 - docuData.Point.Length, insrtBefore: true);
+            for (var i = 0; i < 10; i++)
+                Tdoc.ReplaceText($"{{point{i}}}", point[i].ToString());
+
+            
+            Tdoc.ReplaceText("{dmg}", docuData.DamageTotal.ToString());
+
+
+            var memoryStream = new MemoryStream();
+            await Task.Run(() => Tdoc.SaveAs(memoryStream));
+            memoryStream.Position = 0;
+
+            return memoryStream.ToArray();
+        }
+        public async Task<byte[]> GenerateF5(DocuData docuData)
+        {
+            using var Tdoc = await Task.Run(() => DocX.Load(@"Templates/F5.docx"));
+
+            for (var i = 0; i < 4 && i < docuData.Year.Length; i++)
+                Tdoc.ReplaceText($"{{y{i}}}", docuData.Year[i].ToString());
+
+            for (var i = 0; i < 17 && i < docuData.CriminalCaseNumber.Length; i++)
+                Tdoc.ReplaceText($"{{ccn{i}}}", docuData.CriminalCaseNumber[i].ToString());
+
+
+            //fill date init fields
+            {
+                for (var i = 0; i < 4; i++)
+                    Tdoc.ReplaceText($"{{diy{i}}}", docuData.DateInit.Value.Year.ToString()[i].ToString());
+
+                string dim = docuData.DateInit.Value.Month.ToString();
+                dim = dim.Length < 2 ? "0" + dim : dim;
+
+                for (var i = 0; i < 2; i++)
+                    Tdoc.ReplaceText($"{{dim{i}}}", dim[i].ToString());
+
+                string did = docuData.DateInit.Value.Day.ToString();
+                did = did.Length < 2 ? "0" + did : did;
+
+                for (var i = 0; i < 2; i++)
+                    Tdoc.ReplaceText($"{{did{i}}}", did[i].ToString());
+            }
+            //fill date crime fields
+            {
+                for (var i = 0; i < 4; i++)
+                    Tdoc.ReplaceText($"{{dcy{i}}}", docuData.DateCrime.Value.Year.ToString()[i].ToString());
+
+                string dcm = docuData.DateCrime.Value.Month.ToString();
+                dcm = dcm.Length < 2 ? "0" + dcm : dcm;
+
+                for (var i = 0; i < 2; i++)
+                    Tdoc.ReplaceText($"{{dcm{i}}}", dcm[i].ToString());
+
+                string dcd = docuData.DateCrime.Value.Day.ToString();
+                dcd = dcd.Length < 2 ? "0" + dcd : dcd;
+
+                for (var i = 0; i < 2; i++)
+                    Tdoc.ReplaceText($"{{dcd{i}}}", dcd[i].ToString());
+            }
+
+
+            string art = docuData.Article.Length > 3 ?
+                         docuData.Article.Substring(0, 3) :
+                         addSpaces(docuData.Article, 3 - docuData.Article.Length, insrtBefore: true);
+            for (var i = 0; i < 3; i++)
+                Tdoc.ReplaceText($"{{art{i}}}", art[i].ToString());
+
+                
+            string prt = docuData.Part.Length > 3 ?
+                         docuData.Part.Substring(0, 3) :
+                         addSpaces(docuData.Part, 3 - docuData.Part.Length, insrtBefore: true);
+            for (var i = 0; i < 3; i++)
+                Tdoc.ReplaceText($"{{prt{i}}}", prt[i].ToString());
+
+
+            string point = docuData.Point.Length > 10 ?
+                           docuData.Point.Substring(0, 10) :
+                           addSpaces(docuData.Point, 10 - docuData.Point.Length, insrtBefore: true);
+            for (var i = 0; i < 10; i++)
+                Tdoc.ReplaceText($"{{point{i}}}", point[i].ToString());
+
+
+            Tdoc.ReplaceText("{dmg}", docuData.DamageTotal.ToString());
+
+
+            var memoryStream = new MemoryStream();
+            await Task.Run(() => Tdoc.SaveAs(memoryStream));
+            memoryStream.Position = 0;
+
+            return memoryStream.ToArray();
+        }
+
+        private string addSpaces(string str, int amount, bool insrtBefore = false)
+        {
+            if (insrtBefore)
+            {
+                for (int i = 0; i < amount; i++)
+                    str = " " + str;
+            }
+            else
+            {
+                for (int i = 0; i < amount; i++)
+                    str += " ";
+            }
+            return str;
+        }
+    }
+}

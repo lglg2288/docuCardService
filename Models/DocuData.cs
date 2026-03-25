@@ -1,0 +1,18 @@
+﻿namespace docuServiceCards.Models
+{
+    public class DocuData
+    {
+        public string Year { get; set; }
+        public string CriminalCaseNumber { get; set; }
+        public string MessageRegistrationNumber { get; set; }
+        public DateTime MessageRegistrationDate { get; set; }
+        public DateTime? DateCrime { get; set; }
+        public DateTime? DateInit { get; set; }
+        public string? Article { get; set; }
+        public string? Part { get; set; }
+        public string? Point { get; set; }
+        public string? Category { get; set; }
+        public string? Direction { get; set; }
+        public decimal? DamageTotal { get; set; }
+    }
+}

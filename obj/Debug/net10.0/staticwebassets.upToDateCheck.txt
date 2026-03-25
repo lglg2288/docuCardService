@@ -1,0 +1,6 @@
+wwwroot\index.html
+wwwroot\script.js
+wwwroot\styles.css
+C:\Users\Public\Projects\docuServiceCards\wwwroot\index.html
+C:\Users\Public\Projects\docuServiceCards\wwwroot\script.js
+C:\Users\Public\Projects\docuServiceCards\wwwroot\styles.css

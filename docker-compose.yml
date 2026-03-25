@@ -1,0 +1,10 @@
+services:
+  aspdocuservice:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: docu-cards-service:latest
+    container_name: docu-cards-service
+    restart: unless-stopped
+    ports:
+      - "3465:3465"
