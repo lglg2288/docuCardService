@@ -14,5 +14,7 @@
         public string? Category { get; set; }
         public string? Direction { get; set; }
         public decimal? DamageTotal { get; set; }
+        public string? CrimeLocation { get; set; }
+        public string? CrimeLocationOkato { get; set; }
     }
 }

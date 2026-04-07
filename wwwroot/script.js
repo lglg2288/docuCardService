@@ -49,10 +49,11 @@ generateBtn.addEventListener('click', async () => {
         Point: document.getElementById('point').value,
         Category: document.getElementById('category').value,
         Direction: String(parseInt(document.getElementById('direction').value)).padStart(2, '0'),
-        DamageTotal: document.getElementById('damageTotal').value,
+        DamageTotal: document.getElementById('damageTotal').value || null,
+        CrimeLocation: document.getElementById('crimeLocation').value || null,
+        CrimeLocationOkato: document.getElementById('crimeLocationOkato').value || null,
     };
     if (!requestData.CriminalCaseNumber) return alert("Введите номер уголовного дела");
-    if (!requestData.DamageTotal) return alert("Введите общий ущерб");
     try {
         const response = await fetch('/api/docu/generate', {
             method: 'POST',

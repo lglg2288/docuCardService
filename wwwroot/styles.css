@@ -254,8 +254,11 @@ label[for]:after {
     font-weight: bold;
 }
 
-/* Исключаем для дополнительных заметок */
-label[for="additionalNotes"]:after {
+/* Исключаем для дополнительных заметок и необязательных полей */
+label[for="additionalNotes"]:after,
+label[for="damageTotal"]:after,
+label[for="crimeLocation"]:after,
+label[for="crimeLocationOkato"]:after {
     content: "";
 }
 

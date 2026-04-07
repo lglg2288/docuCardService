@@ -66,8 +66,27 @@ namespace docuServiceCards.Services
                 Tdoc.ReplaceText($"{{point{i}}}", point[i].ToString());
 
 
+            //fill date init fields
+            {
+                for (var i = 0; i < 4; i++)
+                    Tdoc.ReplaceText($"{{diy{i}}}", docuData.DateInit.Value.Year.ToString()[i].ToString());
+
+                string dim = docuData.DateInit.Value.Month.ToString();
+                dim = dim.Length < 2 ? "0" + dim : dim;
+
+                for (var i = 0; i < 2; i++)
+                    Tdoc.ReplaceText($"{{dim{i}}}", dim[i].ToString());
+
+                string did = docuData.DateInit.Value.Day.ToString();
+                did = did.Length < 2 ? "0" + did : did;
+
+                for (var i = 0; i < 2; i++)
+                    Tdoc.ReplaceText($"{{did{i}}}", did[i].ToString());
+            }
+
+
             Tdoc.ReplaceText("{category}", docuData.Category.ToString());
-            Tdoc.ReplaceText("{dmg}", docuData.DamageTotal.ToString());
+            Tdoc.ReplaceText("{dmg}", docuData.DamageTotal.HasValue ? docuData.DamageTotal.Value.ToString() : "-");
 
 
             string dir = docuData.Direction.Length > 2 ?
@@ -75,6 +94,16 @@ namespace docuServiceCards.Services
              addSpaces(docuData.Direction, 2 - docuData.Direction.Length, insrtBefore: true);
             for (var i = 0; i < 2; i++)
                 Tdoc.ReplaceText($"{{dir{i}}}", dir[i].ToString());
+
+            string loc = docuData.CrimeLocation ?? "";
+            loc = loc.Length > 6 ? loc.Substring(0, 6) : addSpaces(loc, 6 - loc.Length);
+            for (var i = 0; i < 6; i++)
+                Tdoc.ReplaceText($"{{loc{i}}}", loc[i].ToString());
+
+            string okato = docuData.CrimeLocationOkato ?? "";
+            okato = okato.Length > 11 ? okato.Substring(0, 11) : addSpaces(okato, 11 - okato.Length);
+            for (var i = 0; i < 11; i++)
+                Tdoc.ReplaceText($"{{okato{i}}}", okato[i].ToString());
 
             var memoryStream = new MemoryStream();
             await Task.Run(() => Tdoc.SaveAs(memoryStream));
@@ -253,7 +282,7 @@ namespace docuServiceCards.Services
                 Tdoc.ReplaceText($"{{point{i}}}", point[i].ToString());
 
             
-            Tdoc.ReplaceText("{dmg}", docuData.DamageTotal.ToString());
+            Tdoc.ReplaceText("{dmg}", docuData.DamageTotal.HasValue ? docuData.DamageTotal.Value.ToString() : "-");
 
 
             var memoryStream = new MemoryStream();
@@ -330,8 +359,17 @@ namespace docuServiceCards.Services
                 Tdoc.ReplaceText($"{{point{i}}}", point[i].ToString());
 
 
-            Tdoc.ReplaceText("{dmg}", docuData.DamageTotal.ToString());
+            Tdoc.ReplaceText("{dmg}", docuData.DamageTotal.HasValue ? docuData.DamageTotal.Value.ToString() : "-");
 
+            string loc5 = docuData.CrimeLocation ?? "";
+            loc5 = loc5.Length > 6 ? loc5.Substring(0, 6) : addSpaces(loc5, 6 - loc5.Length);
+            for (var i = 0; i < 6; i++)
+                Tdoc.ReplaceText($"{{loc{i}}}", loc5[i].ToString());
+
+            string okato5 = docuData.CrimeLocationOkato ?? "";
+            okato5 = okato5.Length > 11 ? okato5.Substring(0, 11) : addSpaces(okato5, 11 - okato5.Length);
+            for (var i = 0; i < 11; i++)
+                Tdoc.ReplaceText($"{{okato{i}}}", okato5[i].ToString());
 
             var memoryStream = new MemoryStream();
             await Task.Run(() => Tdoc.SaveAs(memoryStream));
