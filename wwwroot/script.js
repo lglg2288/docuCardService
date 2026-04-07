@@ -1,4 +1,18 @@
-    var generateBtn = document.getElementById('generateBtn');
+var generateBtn = document.getElementById('generateBtn');
+const slider = document.getElementById('category');
+const display = document.getElementById('selectedCategoryValue');
+
+const categoryValues = ['тяжкое', 'небольшой тяжести', 'средней тяжести', 'особо тяжкое'];
+slider.addEventListener('input', function () {
+    const index = parseInt(this.value);
+    display.textContent = categoryValues[index];
+});
+
+const directionSlider = document.getElementById('direction');
+const directionDisplay = document.getElementById('selectedDirectionValue');
+directionSlider.addEventListener('input', function () {
+    directionDisplay.textContent = String(parseInt(this.value)).padStart(2, '0');
+});
 
 document.addEventListener('DOMContentLoaded', function () {
     var dateInput = document.getElementById('applicationDate');
@@ -34,7 +48,7 @@ generateBtn.addEventListener('click', async () => {
         Part: document.getElementById('part').value,
         Point: document.getElementById('point').value,
         Category: document.getElementById('category').value,
-        Direction: document.getElementById('direction').value,
+        Direction: String(parseInt(document.getElementById('direction').value)).padStart(2, '0'),
         DamageTotal: document.getElementById('damageTotal').value,
     };
     if (!requestData.CriminalCaseNumber) return alert("Введите номер уголовного дела");

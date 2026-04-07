@@ -68,24 +68,18 @@
             <div class="form-row">
                 <div class="form-group">
                     <label for="category">Категория (ст.15 УК):</label>
-                    <input type="text" id="category" name="category" placeholder="Например: средней тяжести">
+                    <div class="category-value-display" style="color: white">
+                        Выбран: <span id="selectedCategoryValue" class="selected-category-value">Средний</span>
+                    </div>
+                    <input type="range" id="category" name="category" min="0" max="3" step="1" value="1">
                 </div>
 
                 <div class="form-group">
                     <label for="direction">Направленность:</label>
-                    <select id="direction" name="direction">
-                        <option value="">— Выберите —</option>
-                        <option value="01">01</option>
-                        <option value="02">02</option>
-                        <option value="03">02</option>
-                        <option value="04">02</option>
-                        <option value="05">02</option>
-                        <option value="06">02</option>
-                        <option value="07">02</option>
-                        <option value="08">02</option>
-                        <option value="09">02</option>
-                        <option value="10">10</option>
-                    </select>
+                    <div class="category-value-display" style="color: white">
+                        Выбран: <span id="selectedDirectionValue" class="selected-category-value">01</span>
+                    </div>
+                    <input type="range" id="direction" name="direction" min="1" max="10" step="1" value="1">
                 </div>
 
                 <div class="form-group">

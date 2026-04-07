@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("docuServiceCards")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6e99eaa4ee2461ca8f83a4e5175fd3b643314987")]
 [assembly: System.Reflection.AssemblyProductAttribute("docuServiceCards")]
 [assembly: System.Reflection.AssemblyTitleAttribute("docuServiceCards")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
