@@ -4,7 +4,7 @@ const display = document.getElementById('selectedCategoryValue');
 
 const categoryValues = ['тяжкое', 'небольшой тяжести', 'средней тяжести', 'особо тяжкое'];
 slider.addEventListener('input', function () {
-    const index = parseInt(this.value);
+    const index = parseInt(this.value - 1);
     display.textContent = categoryValues[index];
 });
 

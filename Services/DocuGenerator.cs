@@ -378,6 +378,54 @@ namespace docuServiceCards.Services
             return memoryStream.ToArray();
         }
 
+        public async Task<byte[]> GenerateF11(DocuData docuData)
+        {
+            using var Tdoc = await Task.Run(() => DocX.Load(@"Templates/F1.1.docx"));
+
+            // Год
+            for (var i = 0; i < 4 && i < docuData.Year.Length; i++)
+                Tdoc.ReplaceText($"{{y{i}}}", docuData.Year[i].ToString());
+
+            // Номер уголовного дела
+            for (var i = 0; i < 17 && i < docuData.CriminalCaseNumber.Length; i++)
+                Tdoc.ReplaceText($"{{ccn{i}}}", docuData.CriminalCaseNumber[i].ToString());
+
+            // Номер регистрации сообщения (рекв. 35.в)
+            string mrn = docuData.MessageRegistrationNumber.Length > 5 ?
+                docuData.MessageRegistrationNumber.Substring(0, 5) :
+                addSpaces(docuData.MessageRegistrationNumber, 5 - docuData.MessageRegistrationNumber.Length, insrtBefore: true);
+            for (var i = 0; i < 5 && i < mrn.Length; i++)
+                Tdoc.ReplaceText($"{{mrn{i}}}", mrn[4 - i].ToString());
+
+            // Статья, часть, пункт (рекв. 07)
+            string art = docuData.Article?.Length > 3 ?
+                docuData.Article.Substring(0, 3) :
+                addSpaces(docuData.Article ?? "", 3 - (docuData.Article?.Length ?? 0), insrtBefore: true);
+            for (var i = 0; i < 3; i++)
+                Tdoc.ReplaceText($"{{art{i}}}", art[i].ToString());
+
+            string prt = docuData.Part?.Length > 3 ?
+                docuData.Part.Substring(0, 3) :
+                addSpaces(docuData.Part ?? "", 3 - (docuData.Part?.Length ?? 0), insrtBefore: true);
+            for (var i = 0; i < 3; i++)
+                Tdoc.ReplaceText($"{{prt{i}}}", prt[i].ToString());
+
+            string point = docuData.Point?.Length > 10 ?
+                docuData.Point.Substring(0, 10) :
+                addSpaces(docuData.Point ?? "", 10 - (docuData.Point?.Length ?? 0), insrtBefore: true);
+            for (var i = 0; i < 10; i++)
+                Tdoc.ReplaceText($"{{point{i}}}", point[i].ToString());
+
+            // Ущерб (рекв. 28)
+            Tdoc.ReplaceText("{dmg}", docuData.DamageTotal.HasValue ? docuData.DamageTotal.Value.ToString() : "-");
+
+            var memoryStream = new MemoryStream();
+            await Task.Run(() => Tdoc.SaveAs(memoryStream));
+            memoryStream.Position = 0;
+
+            return memoryStream.ToArray();
+        }
+
         private string addSpaces(string str, int amount, bool insrtBefore = false)
         {
             if (insrtBefore)

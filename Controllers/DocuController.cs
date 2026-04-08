@@ -24,6 +24,7 @@ namespace docuServiceCards.Controllers
                     return BadRequest("Номер уголовного дела не может быть пустым");
 
                 byte[] doc1 = await new DocuGenerator().GenerateF1(request);
+                byte[] doc11 = await new DocuGenerator().GenerateF11(request);
                 byte[] doc2 = await new DocuGenerator().GenerateF2(request);
                 byte[] doc3 = await new DocuGenerator().GenerateF3(request);
                 byte[] doc4 = await new DocuGenerator().GenerateF4(request);
@@ -35,6 +36,10 @@ namespace docuServiceCards.Controllers
                     var entry1 = archive.CreateEntry("F1.docx");
                     using (var s1 = entry1.Open())
                         s1.Write(doc1, 0, doc1.Length);
+
+                    var entry11 = archive.CreateEntry("F1.1.docx");
+                    using (var s11 = entry11.Open())
+                        s11.Write(doc11, 0, doc11.Length);
 
                     var entry2 = archive.CreateEntry("F2.docx");
                     using (var s2 = entry2.Open())
