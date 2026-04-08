@@ -258,7 +258,9 @@ label[for]:after {
 label[for="additionalNotes"]:after,
 label[for="damageTotal"]:after,
 label[for="crimeLocation"]:after,
-label[for="crimeLocationOkato"]:after {
+label[for="crimeLocationOkato"]:after,
+label[for="additionalCharacteristics"]:after,
+label[for="detectionService"]:after {
     content: "";
 }
 

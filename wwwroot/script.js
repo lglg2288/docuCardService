@@ -55,6 +55,8 @@ generateBtn.addEventListener('click', async () => {
         DamageTotal: document.getElementById('damageTotal').value || null,
         CrimeLocation: document.getElementById('crimeLocation').value || null,
         CrimeLocationOkato: document.getElementById('crimeLocationOkato').value || null,
+        AdditionalCharacteristics: document.getElementById('additionalCharacteristics').value || null,
+        DetectionService: document.getElementById('detectionService').value || null,
     };
     if (!requestData.CriminalCaseNumber) return alert("Введите номер уголовного дела");
     try {

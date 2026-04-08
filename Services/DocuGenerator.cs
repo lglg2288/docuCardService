@@ -105,6 +105,16 @@ namespace docuServiceCards.Services
             for (var i = 0; i < 11; i++)
                 Tdoc.ReplaceText($"{{okato{i}}}", okato[i].ToString());
 
+            string addChar = docuData.AdditionalCharacteristics ?? "";
+            addChar = addChar.Length > 21 ? addChar.Substring(0, 21) : addSpaces(addChar, 21 - addChar.Length);
+            for (var i = 0; i < 21; i++)
+                Tdoc.ReplaceText($"{{ac{i}}}", addChar[i].ToString());
+
+            string det = docuData.DetectionService ?? "";
+            det = det.Length > 8 ? det.Substring(0, 8) : addSpaces(det, 8 - det.Length);
+            for (var i = 0; i < 8; i++)
+                Tdoc.ReplaceText($"{{det{i}}}", det[i].ToString());
+
             var memoryStream = new MemoryStream();
             await Task.Run(() => Tdoc.SaveAs(memoryStream));
             memoryStream.Position = 0;
@@ -188,6 +198,15 @@ namespace docuServiceCards.Services
             for (var i = 0; i < 2; i++)
                 Tdoc.ReplaceText($"{{dir{i}}}", dir[i].ToString());
 
+            string addChar2 = docuData.AdditionalCharacteristics ?? "";
+            addChar2 = addChar2.Length > 21 ? addChar2.Substring(0, 21) : addSpaces(addChar2, 21 - addChar2.Length);
+            for (var i = 0; i < 21; i++)
+                Tdoc.ReplaceText($"{{ac{i}}}", addChar2[i].ToString());
+
+            string det2 = docuData.DetectionService ?? "";
+            det2 = det2.Length > 8 ? det2.Substring(0, 8) : addSpaces(det2, 8 - det2.Length);
+            for (var i = 0; i < 8; i++)
+                Tdoc.ReplaceText($"{{det{i}}}", det2[i].ToString());
 
             var memoryStream = new MemoryStream();
             await Task.Run(() => Tdoc.SaveAs(memoryStream));
