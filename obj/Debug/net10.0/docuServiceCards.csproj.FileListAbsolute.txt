@@ -43,5 +43,5 @@ C:\Users\Public\Projects\docuServiceCards\obj\Debug\net10.0\refint\docuServiceCa
 C:\Users\Public\Projects\docuServiceCards\obj\Debug\net10.0\docuServiceCards.pdb
 C:\Users\Public\Projects\docuServiceCards\obj\Debug\net10.0\docuServiceCards.genruntimeconfig.cache
 C:\Users\Public\Projects\docuServiceCards\obj\Debug\net10.0\ref\docuServiceCards.dll
-C:\Users\Public\Projects\docuServiceCards\obj\Debug\net10.0\compressed\fi16juy5w4-{0}-gdwrh1sdft-gdwrh1sdft.gz
-C:\Users\Public\Projects\docuServiceCards\obj\Debug\net10.0\compressed\k3ky4sv2nb-{0}-jqmtt6ayo8-jqmtt6ayo8.gz
+C:\Users\Public\Projects\docuServiceCards\obj\Debug\net10.0\compressed\fi16juy5w4-{0}-7lv242stse-7lv242stse.gz
+C:\Users\Public\Projects\docuServiceCards\obj\Debug\net10.0\compressed\k3ky4sv2nb-{0}-c7xiooocol-c7xiooocol.gz

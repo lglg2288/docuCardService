@@ -10,9 +10,12 @@ slider.addEventListener('input', function () {
 
 const directionSlider = document.getElementById('direction');
 const directionDisplay = document.getElementById('selectedDirectionValue');
+const directionLabels = ['Общеуголовная', 'Коррупционная', 'Экономическая', 'Налоговая', 'Коррупционно-экономическая'];
+const directionCodes = ['01', '10', '02', '03', '12'];
 directionSlider.addEventListener('input', function () {
-    directionDisplay.textContent = String(parseInt(this.value)).padStart(2, '0');
+    directionDisplay.textContent = directionLabels[parseInt(this.value)];
 });
+directionDisplay.textContent = directionLabels[0];
 
 document.addEventListener('DOMContentLoaded', function () {
     var dateInput = document.getElementById('applicationDate');
@@ -48,7 +51,7 @@ generateBtn.addEventListener('click', async () => {
         Part: document.getElementById('part').value,
         Point: document.getElementById('point').value,
         Category: document.getElementById('category').value,
-        Direction: String(parseInt(document.getElementById('direction').value)).padStart(2, '0'),
+        Direction: directionCodes[parseInt(document.getElementById('direction').value)],
         DamageTotal: document.getElementById('damageTotal').value || null,
         CrimeLocation: document.getElementById('crimeLocation').value || null,
         CrimeLocationOkato: document.getElementById('crimeLocationOkato').value || null,
