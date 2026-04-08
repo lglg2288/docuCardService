@@ -203,11 +203,6 @@ namespace docuServiceCards.Services
             for (var i = 0; i < 21; i++)
                 Tdoc.ReplaceText($"{{ac{i}}}", addChar2[i].ToString());
 
-            string det2 = docuData.DetectionService ?? "";
-            det2 = det2.Length > 8 ? det2.Substring(0, 8) : addSpaces(det2, 8 - det2.Length);
-            for (var i = 0; i < 8; i++)
-                Tdoc.ReplaceText($"{{det{i}}}", det2[i].ToString());
-
             var memoryStream = new MemoryStream();
             await Task.Run(() => Tdoc.SaveAs(memoryStream));
             memoryStream.Position = 0;
@@ -437,6 +432,12 @@ namespace docuServiceCards.Services
 
             // Ущерб (рекв. 28)
             Tdoc.ReplaceText("{dmg}", docuData.DamageTotal.HasValue ? docuData.DamageTotal.Value.ToString() : "-");
+
+            // Служба, выявившая преступление (рекв. 09)
+            string det11 = docuData.DetectionService ?? "";
+            det11 = det11.Length > 8 ? det11.Substring(0, 8) : addSpaces(det11, 8 - det11.Length);
+            for (var i = 0; i < 8; i++)
+                Tdoc.ReplaceText($"{{det{i}}}", det11[i].ToString());
 
             var memoryStream = new MemoryStream();
             await Task.Run(() => Tdoc.SaveAs(memoryStream));
