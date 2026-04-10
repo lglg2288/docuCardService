@@ -115,6 +115,16 @@ namespace docuServiceCards.Services
             for (var i = 0; i < 8; i++)
                 Tdoc.ReplaceText($"{{det{i}}}", det[i].ToString());
 
+            string ss = docuData.VictimSocialStatus ?? "";
+            ss = ss.Length > 4 ? ss.Substring(0, 4) : addSpaces(ss, 4 - ss.Length);
+            for (var i = 0; i < 4; i++)
+                Tdoc.ReplaceText($"{{ss{i}}}", ss[i].ToString());
+
+            string op = docuData.VictimOfficialPosition ?? "";
+            op = op.Length > 6 ? op.Substring(0, 6) : addSpaces(op, 6 - op.Length);
+            for (var i = 0; i < 6; i++)
+                Tdoc.ReplaceText($"{{op{i}}}", op[i].ToString());
+
             var memoryStream = new MemoryStream();
             await Task.Run(() => Tdoc.SaveAs(memoryStream));
             memoryStream.Position = 0;
@@ -424,6 +434,16 @@ namespace docuServiceCards.Services
             okato5 = okato5.Length > 11 ? okato5.Substring(0, 11) : addSpaces(okato5, 11 - okato5.Length);
             for (var i = 0; i < 11; i++)
                 Tdoc.ReplaceText($"{{okato{i}}}", okato5[i].ToString());
+
+            string ss5 = docuData.VictimSocialStatus ?? "";
+            ss5 = ss5.Length > 4 ? ss5.Substring(0, 4) : addSpaces(ss5, 4 - ss5.Length);
+            for (var i = 0; i < 4; i++)
+                Tdoc.ReplaceText($"{{ss{i}}}", ss5[i].ToString());
+
+            string op5 = docuData.VictimOfficialPosition ?? "";
+            op5 = op5.Length > 6 ? op5.Substring(0, 6) : addSpaces(op5, 6 - op5.Length);
+            for (var i = 0; i < 6; i++)
+                Tdoc.ReplaceText($"{{op{i}}}", op5[i].ToString());
 
             var memoryStream = new MemoryStream();
             await Task.Run(() => Tdoc.SaveAs(memoryStream));

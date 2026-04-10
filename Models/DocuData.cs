@@ -18,5 +18,7 @@
         public string? CrimeLocationOkato { get; set; }
         public string? AdditionalCharacteristics { get; set; }
         public string? DetectionService { get; set; }
+        public string? VictimSocialStatus { get; set; }
+        public string? VictimOfficialPosition { get; set; }
     }
 }
