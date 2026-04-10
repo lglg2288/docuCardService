@@ -213,6 +213,12 @@ namespace docuServiceCards.Services
             for (var i = 0; i < 21; i++)
                 Tdoc.ReplaceText($"{{ac{i}}}", addChar2[i].ToString());
 
+            string okato5 = docuData.CrimeLocationOkato ?? "";
+            okato5 = okato5.Length > 11 ? okato5.Substring(0, 11) : addSpaces(okato5, 11 - okato5.Length);
+            for (var i = 0; i < 11; i++)
+                Tdoc.ReplaceText($"{{okato{i}}}", okato5[i].ToString());
+
+
             var memoryStream = new MemoryStream();
             await Task.Run(() => Tdoc.SaveAs(memoryStream));
             memoryStream.Position = 0;
