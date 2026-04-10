@@ -295,8 +295,22 @@ namespace docuServiceCards.Services
             for (var i = 0; i < 10; i++)
                 Tdoc.ReplaceText($"{{point{i}}}", point[i].ToString());
 
-            
+
+
+            string addChar2 = docuData.AdditionalCharacteristics ?? "";
+            addChar2 = addChar2.Length > 21 ? addChar2.Substring(0, 21) : addSpaces(addChar2, 21 - addChar2.Length);
+            for (var i = 0; i < 21; i++)
+                Tdoc.ReplaceText($"{{ac{i}}}", addChar2[i].ToString());
+
+
             Tdoc.ReplaceText("{dmg}", docuData.DamageTotal.HasValue ? docuData.DamageTotal.Value.ToString() : "-");
+
+
+            string dir = docuData.Direction.Length > 2 ?
+             docuData.Direction.Substring(0, 2) :
+             addSpaces(docuData.Direction, 2 - docuData.Direction.Length, insrtBefore: true);
+            for (var i = 0; i < 2; i++)
+                Tdoc.ReplaceText($"{{dir{i}}}", dir[i].ToString());
 
 
             var memoryStream = new MemoryStream();
@@ -314,6 +328,32 @@ namespace docuServiceCards.Services
 
             for (var i = 0; i < 17 && i < docuData.CriminalCaseNumber.Length; i++)
                 Tdoc.ReplaceText($"{{ccn{i}}}", docuData.CriminalCaseNumber[i].ToString());
+
+
+            string mrn = docuData.MessageRegistrationNumber.Length > 5 ?
+                         docuData.MessageRegistrationNumber.Substring(0, 5) :
+                         addSpaces(docuData.MessageRegistrationNumber, 5 - docuData.MessageRegistrationNumber.Length, insrtBefore: true);
+
+            for (var i = 0; i < 5 && i < mrn.Length; i++)
+                Tdoc.ReplaceText($"{{mrn{i}}}", mrn[4 - i].ToString());
+
+
+
+            for (var i = 0; i < 4; i++)
+                Tdoc.ReplaceText($"{{ymrd{i}}}", docuData.MessageRegistrationDate.Year.ToString()[i].ToString());
+
+            string mmrd = docuData.MessageRegistrationDate.Month.ToString();
+            mmrd = mmrd.Length < 2 ? "0" + mmrd : mmrd;
+
+            for (var i = 0; i < 2; i++)
+                Tdoc.ReplaceText($"{{mmrd{i}}}", mmrd[i].ToString());
+
+            string dmrd = docuData.MessageRegistrationDate.Day.ToString();
+            dmrd = dmrd.Length < 2 ? "0" + dmrd : dmrd;
+
+            for (var i = 0; i < 2; i++)
+                Tdoc.ReplaceText($"{{dmrd{i}}}", dmrd[i].ToString());
+
 
 
             //fill date init fields
