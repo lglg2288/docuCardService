@@ -451,6 +451,12 @@ namespace docuServiceCards.Services
             for (var i = 0; i < 6; i++)
                 Tdoc.ReplaceText($"{{op{i}}}", op5[i].ToString());
 
+            string addChar = docuData.AdditionalCharacteristics ?? "";
+            addChar = addChar.Length > 21 ? addChar.Substring(0, 21) : addSpaces(addChar, 21 - addChar.Length);
+            for (var i = 0; i < 21; i++)
+                Tdoc.ReplaceText($"{{ac{i}}}", addChar[i].ToString());
+
+
             var memoryStream = new MemoryStream();
             await Task.Run(() => Tdoc.SaveAs(memoryStream));
             memoryStream.Position = 0;
