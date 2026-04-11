@@ -20,5 +20,8 @@
         public string? DetectionService { get; set; }
         public string? VictimSocialStatus { get; set; }
         public string? VictimOfficialPosition { get; set; }
+        public string? CriminalSocialStatus { get; set; }
+        public string? CriminalOfficialPosition { get; set; }
+        public string? CrimeMethod { get; set; }
     }
 }

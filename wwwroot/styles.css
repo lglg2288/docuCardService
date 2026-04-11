@@ -262,7 +262,10 @@ label[for="crimeLocationOkato"]:after,
 label[for="additionalCharacteristics"]:after,
 label[for="detectionService"]:after,
 label[for="victimSocialStatus"]:after,
-label[for="victimOfficialPosition"]:after {
+label[for="victimOfficialPosition"]:after,
+label[for="criminalSocialStatus"]:after,
+label[for="criminalOfficialPosition"]:after,
+label[for="crimeMethod"]:after {
     content: "";
 }
 

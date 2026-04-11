@@ -125,6 +125,11 @@ namespace docuServiceCards.Services
             for (var i = 0; i < 6; i++)
                 Tdoc.ReplaceText($"{{op{i}}}", op[i].ToString());
 
+            string cm = docuData.CrimeMethod ?? "";
+            cm = cm.Length > 18 ? cm.Substring(0, 18) : addSpaces(cm, 18 - cm.Length);
+            for (var i = 0; i < 18; i++)
+                Tdoc.ReplaceText($"{{cm{i}}}", cm[i].ToString());
+
             var memoryStream = new MemoryStream();
             await Task.Run(() => Tdoc.SaveAs(memoryStream));
             memoryStream.Position = 0;
@@ -218,6 +223,20 @@ namespace docuServiceCards.Services
             for (var i = 0; i < 11; i++)
                 Tdoc.ReplaceText($"{{okato{i}}}", okato5[i].ToString());
 
+            string cm2 = docuData.CrimeMethod ?? "";
+            cm2 = cm2.Length > 18 ? cm2.Substring(0, 18) : addSpaces(cm2, 18 - cm2.Length);
+            for (var i = 0; i < 18; i++)
+                Tdoc.ReplaceText($"{{cm{i}}}", cm2[i].ToString());
+
+            string ssc2 = docuData.CriminalSocialStatus ?? "";
+            ssc2 = ssc2.Length > 4 ? ssc2.Substring(0, 4) : addSpaces(ssc2, 4 - ssc2.Length);
+            for (var i = 0; i < 4; i++)
+                Tdoc.ReplaceText($"{{ssc{i}}}", ssc2[i].ToString());
+
+            string opc2 = docuData.CriminalOfficialPosition ?? "";
+            opc2 = opc2.Length > 6 ? opc2.Substring(0, 6) : addSpaces(opc2, 6 - opc2.Length);
+            for (var i = 0; i < 6; i++)
+                Tdoc.ReplaceText($"{{opc{i}}}", opc2[i].ToString());
 
             var memoryStream = new MemoryStream();
             await Task.Run(() => Tdoc.SaveAs(memoryStream));
@@ -451,6 +470,11 @@ namespace docuServiceCards.Services
             for (var i = 0; i < 6; i++)
                 Tdoc.ReplaceText($"{{op{i}}}", op5[i].ToString());
 
+            string cm5 = docuData.CrimeMethod ?? "";
+            cm5 = cm5.Length > 18 ? cm5.Substring(0, 18) : addSpaces(cm5, 18 - cm5.Length);
+            for (var i = 0; i < 18; i++)
+                Tdoc.ReplaceText($"{{cm{i}}}", cm5[i].ToString());
+
             string addChar = docuData.AdditionalCharacteristics ?? "";
             addChar = addChar.Length > 21 ? addChar.Substring(0, 21) : addSpaces(addChar, 21 - addChar.Length);
             for (var i = 0; i < 21; i++)
@@ -510,6 +534,17 @@ namespace docuServiceCards.Services
             det11 = det11.Length > 8 ? det11.Substring(0, 8) : addSpaces(det11, 8 - det11.Length);
             for (var i = 0; i < 8; i++)
                 Tdoc.ReplaceText($"{{det{i}}}", det11[i].ToString());
+
+            // Соц. и должн. положение преступника (рекв. 23, 24)
+            string ssc11 = docuData.CriminalSocialStatus ?? "";
+            ssc11 = ssc11.Length > 4 ? ssc11.Substring(0, 4) : addSpaces(ssc11, 4 - ssc11.Length);
+            for (var i = 0; i < 4; i++)
+                Tdoc.ReplaceText($"{{ssc{i}}}", ssc11[i].ToString());
+
+            string opc11 = docuData.CriminalOfficialPosition ?? "";
+            opc11 = opc11.Length > 6 ? opc11.Substring(0, 6) : addSpaces(opc11, 6 - opc11.Length);
+            for (var i = 0; i < 6; i++)
+                Tdoc.ReplaceText($"{{opc{i}}}", opc11[i].ToString());
 
             var memoryStream = new MemoryStream();
             await Task.Run(() => Tdoc.SaveAs(memoryStream));

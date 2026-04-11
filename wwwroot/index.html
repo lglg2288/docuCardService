@@ -114,16 +114,36 @@
                        maxlength="8" placeholder="8 цифр, например: 00000001">
             </div>
 
+            <div class="form-group">
+                <label for="crimeMethod">Способ совершения преступления (рекв. 26, справочник №12):</label>
+                <input type="text" id="crimeMethod" name="crimeMethod"
+                       maxlength="18" placeholder="18 цифр: XXX XXX XXX XXX XXX XXX">
+            </div>
+
             <div class="form-row">
                 <div class="form-group">
-                    <label for="victimSocialStatus">Соц. положение потерпевшего (рекв. 34, справочник №9):</label>
+                    <label for="victimSocialStatus">Соц. положение потерпевшего (рекв. 34/12, справочник №9):</label>
                     <input type="text" id="victimSocialStatus" name="victimSocialStatus"
                            maxlength="4" placeholder="4 цифры">
                 </div>
 
                 <div class="form-group">
-                    <label for="victimOfficialPosition">Должн. положение потерпевшего (рекв. 35, справочник №10):</label>
+                    <label for="victimOfficialPosition">Должн. положение потерпевшего (рекв. 35/13, справочник №10):</label>
                     <input type="text" id="victimOfficialPosition" name="victimOfficialPosition"
+                           maxlength="6" placeholder="6 цифр">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="criminalSocialStatus">Соц. положение преступника (рекв. 18/23, справочник №9):</label>
+                    <input type="text" id="criminalSocialStatus" name="criminalSocialStatus"
+                           maxlength="4" placeholder="4 цифры">
+                </div>
+
+                <div class="form-group">
+                    <label for="criminalOfficialPosition">Должн. положение преступника (рекв. 19/24, справочник №10):</label>
+                    <input type="text" id="criminalOfficialPosition" name="criminalOfficialPosition"
                            maxlength="6" placeholder="6 цифр">
                 </div>
             </div>
