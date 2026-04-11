@@ -23,5 +23,6 @@
         public string? CriminalSocialStatus { get; set; }
         public string? CriminalOfficialPosition { get; set; }
         public string? CrimeMethod { get; set; }
+        public string? CrimeMotive { get; set; }
     }
 }

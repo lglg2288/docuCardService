@@ -243,6 +243,11 @@ namespace docuServiceCards.Services
             for (var i = 0; i < 6; i++)
                 Tdoc.ReplaceText($"{{opc{i}}}", opc2[i].ToString());
 
+            string mot2 = docuData.CrimeMotive ?? "";
+            mot2 = mot2.Length > 4 ? mot2.Substring(0, 4) : addSpaces(mot2, 4 - mot2.Length);
+            for (var i = 0; i < 4; i++)
+                Tdoc.ReplaceText($"{{mot{i}}}", mot2[i].ToString());
+
             var memoryStream = new MemoryStream();
             await Task.Run(() => Tdoc.SaveAs(memoryStream));
             memoryStream.Position = 0;
@@ -550,6 +555,11 @@ namespace docuServiceCards.Services
             opc11 = opc11.Length > 6 ? opc11.Substring(0, 6) : addSpaces(opc11, 6 - opc11.Length);
             for (var i = 0; i < 6; i++)
                 Tdoc.ReplaceText($"{{opc{i}}}", opc11[i].ToString());
+
+            string mot11 = docuData.CrimeMotive ?? "";
+            mot11 = mot11.Length > 4 ? mot11.Substring(0, 4) : addSpaces(mot11, 4 - mot11.Length);
+            for (var i = 0; i < 4; i++)
+                Tdoc.ReplaceText($"{{mot{i}}}", mot11[i].ToString());
 
             var memoryStream = new MemoryStream();
             await Task.Run(() => Tdoc.SaveAs(memoryStream));

@@ -62,6 +62,7 @@ generateBtn.addEventListener('click', async () => {
         CriminalSocialStatus: document.getElementById('criminalSocialStatus').value || null,
         CriminalOfficialPosition: document.getElementById('criminalOfficialPosition').value || null,
         CrimeMethod: document.getElementById('crimeMethod').value || null,
+        CrimeMotive: document.getElementById('crimeMotive').value || null,
     };
     if (!requestData.CriminalCaseNumber) return alert("Введите номер уголовного дела");
     try {
